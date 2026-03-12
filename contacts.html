@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt Daftari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="contacts.css">
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="topbar">
+    <a href="index.html" class="back">← ORQAGA</a>
+    <span class="page-lbl">📒 KONTAKTLAR</span>
+    <button class="tbtn" onclick="toggleTheme()"><span id="ti">☀️</span><span id="tl">LIGHT</span></button>
+</div>
+
+<div class="container">
+    <div class="abar">
+        <input type="text" class="srch" id="srch" placeholder="🔍  Ism, telefon yoki email..." oninput="render()">
+        <button class="new-btn" onclick="openModal()">+ YANGI</button>
+    </div>
+    <div class="stat-row" id="st"></div>
+    <div id="grid"></div>
+</div>
+
+<div class="overlay" id="ov" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+        <div class="mtitle" id="mtitle">YANGI KONTAKT</div>
+        <div class="mfield"><div class="mlabel">Ism *</div><input type="text" class="minp" id="fn" placeholder="To'liq ism"></div>
+        <div class="mfield"><div class="mlabel">Telefon *</div><input type="tel" class="minp" id="fp" placeholder="+998 XX XXX XX XX"></div>
+        <div class="mfield"><div class="mlabel">Email</div><input type="email" class="minp" id="fe" placeholder="email@mail.com"></div>
+        <div class="mfield"><div class="mlabel">Guruh</div><input type="text" class="minp" id="fg" placeholder="Oila, Ish, Do'stlar..."></div>
+        <div class="mbtns">
+            <button class="cancel" onclick="closeModal()">BEKOR</button>
+            <button class="save" onclick="saveContact()">SAQLASH</button>
+        </div>
+    </div>
+</div>
+
+<script src="contacts.js"></script>
+</body>
+</html>

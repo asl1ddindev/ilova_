@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="todo.css">
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="topbar">
+    <a href="index.html" class="back">← ORQAGA</a>
+    <span class="page-lbl">✅ TODO LIST</span>
+    <button class="tbtn" onclick="toggleTheme()"><span id="ti">☀️</span><span id="tl">LIGHT</span></button>
+</div>
+
+<div class="container">
+    <div class="stats">
+        <div class="stat"><div class="stat-n" id="s-all">0</div><div class="stat-l">Jami</div></div>
+        <div class="stat"><div class="stat-n" id="s-act">0</div><div class="stat-l">Faol</div></div>
+        <div class="stat"><div class="stat-n" id="s-dn">0</div><div class="stat-l">Bajariildi</div></div>
+    </div>
+
+    <div class="input-row">
+        <input type="text" class="inp" id="inp" placeholder="Yangi vazifa qo'shing..." onkeydown="if(event.key==='Enter')add()">
+        <select class="sel" id="pri">
+            <option value="high">🔴 Yuqori</option>
+            <option value="medium" selected>🟡 O'rta</option>
+            <option value="low">🟢 Past</option>
+        </select>
+        <button class="add-btn" onclick="add()">+</button>
+    </div>
+
+    <div class="filters">
+        <button class="flt active" onclick="setF('all',this)">Barchasi</button>
+        <button class="flt" onclick="setF('active',this)">Faol</button>
+        <button class="flt" onclick="setF('done',this)">Bajarildi</button>
+        <button class="clr-btn" onclick="clearDone()">✕ O'chir</button>
+    </div>
+
+    <div class="list" id="list"></div>
+</div>
+
+<script src="todo.js"></script>
+</body>
+</html>
